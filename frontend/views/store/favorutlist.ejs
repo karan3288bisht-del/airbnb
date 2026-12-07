@@ -1,0 +1,67 @@
+
+<%- include('../partial/head') %>
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include('../partial/header') %>
+
+    <h1 class="text-2xl font-bold text-red-600 text-center mt-8 mb-6">
+        My Favourite Homes
+    </h1>
+
+    <ul class="flex flex-wrap gap-6 justify-center">
+
+        <% favouritHome.forEach(home => { %>
+
+            <li class="w-80 bg-white border border-gray-300 rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition">
+
+                <div class="w-full h-52 overflow-hidden">
+                    <img
+                        src="/uploads/<%= home.photo %>"
+                        alt="<%= home.name %>"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    >
+                </div>
+
+                <div class="p-4">
+
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <%= home.name %>
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        <%= home.location %>
+                    </p>
+
+                    <div class="flex justify-between items-center mt-3">
+
+                        <p class="text-red-500 font-bold text-lg">
+                            ₹<%= home.price %>
+                            <span class="text-xs text-gray-500">
+                                / night
+                            </span>
+                        </p>
+
+                        <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-2.5 py-1 rounded-full">
+                            ⭐ <%= home.rating %>
+                        </span>
+                    </div>
+<form action="/delet-fevrate/<%= home._id %>" method="post">
+    <button
+        type="submit"
+        class="inline-block bg-amber-200 px-3 py-2 mt-3 rounded"
+    >
+        Delete
+    </button>
+</form>
+                   
+                </div>
+            </li>
+
+        <% }) %>
+
+    </ul>
+
+</body>
+</html>

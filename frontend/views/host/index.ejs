@@ -1,0 +1,25 @@
+<%- include('../partial/head') %>
+
+<body>
+    <%- include('../partial/header') %>
+
+    <h1>Give details of house</h1>
+
+    <form action="/contact-us" method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="name" placeholder="Enter your house name" />
+
+        <input type="number" name="price" placeholder="Price per night">
+
+        <input type="text" name="location" placeholder="Location">
+
+        <input type="number" name="rating" placeholder="Rating">
+
+        <input type="file" name="photo" accept="image/*">
+
+        <input type="submit" />
+
+    </form>
+
+</body>
+</html>
