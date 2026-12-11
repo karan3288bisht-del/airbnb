@@ -11,8 +11,7 @@ const session = require("express-session");
 const dns = require("dns");
 const multer=require("multer")
 const Mongostore = require("connect-mongodb-session")(session);
-const DB_PATH =
-  "mongodb+srv://karan3288bisht_db_user:bE7Mg8MnF5VTtHs1@cluster0.tvnlcuk.mongodb.net/airbnb?appName=Cluster0";
+const DB_PATH = process.env.MONGO_URI;
 dns.setServers(["8.8.8.8"]);
 
 const app = express();
